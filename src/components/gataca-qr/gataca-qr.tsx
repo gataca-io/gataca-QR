@@ -379,7 +379,7 @@ export class GatacaQR {
     @Method()
     async stop(): Promise<void> {
         this.clean();
-        if (this.result === RESULT_STATUS.ONGOING || RESULT_STATUS.READ) {
+        if (this.result === RESULT_STATUS.ONGOING || this.result === RESULT_STATUS.READ) {
             this.result = RESULT_STATUS.NOT_STARTED;
         }
     }
@@ -432,7 +432,10 @@ export class GatacaQR {
                     resolve(data);
                     break;
                 case RESULT_STATUS.READ:
-                    component.result = RESULT_STATUS.READ;
+                    if (component.result !== RESULT_STATUS.READ) {
+                        component.result = RESULT_STATUS.READ;
+                    }
+                // fall through — keep polling until success, failure, or timeout
                 case RESULT_STATUS.ONGOING:
                     if (component.sessionTimeout > 0 && new Date().getTime() < endTime) {
                         setTimeout(checkCondition, interval, resolve, reject);

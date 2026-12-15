@@ -1,4 +1,4 @@
-import {Component, Event, EventEmitter, h, Method, Prop, State} from '@stencil/core';
+import {Component, Event, EventEmitter, h, Method, Prop, State, Watch} from '@stencil/core';
 import '../gataca-qrdisplay/gataca-qrdisplay';
 
 import {DrawType} from 'qr-code-styling';
@@ -20,6 +20,9 @@ const DEFAULT_POLLING_FREQ = 3;
 export class GatacaSSIButton {
     qr: GatacaQR;
     private dcapiCallInProgress: boolean = false;
+    /** True while a mobile status poll loop is scheduled or in flight. */
+    private pollingActive: boolean = false;
+    private pollingTimer?: ReturnType<typeof setTimeout>;
 
     private qrElement!: HTMLGatacaQrElement;
 
@@ -378,21 +381,94 @@ export class GatacaSSIButton {
         return this.sessionId;
     }
 
+    private isMobileClient(): boolean {
+        const userAgent =
+            // @ts-ignore
+            navigator?.userAgent || navigator?.vendor || window?.opera;
+        const isAndroid = /android/i.test(userAgent);
+        const isIos =
+            // @ts-ignore
+            (/iPad|iPhone|iPod/.test(userAgent) && !window.MSStream) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+        return isAndroid || isIos;
+    }
+
+    private clearPollingTimer(): void {
+        if (this.pollingTimer !== undefined) {
+            clearTimeout(this.pollingTimer);
+            this.pollingTimer = undefined;
+        }
+    }
+
+    private canAutostartMobilePolling(): boolean {
+        return this.autostart && !this.supportsDCAPI() && this.isMobileClient() && this.v === '3' && typeof this.createSession === 'function' && typeof this.checkStatus === 'function';
+    }
+
+    /**
+     * Start mobile polling at most once when autostart and session callbacks are ready.
+     * Must not be called from render — Stencil re-renders (e.g. result READ/ONGOING) would spawn extra loops.
+     */
+    private async maybeAutostartMobilePolling(): Promise<void> {
+        if (!this.canAutostartMobilePolling()) {
+            return;
+        }
+        await this.startMobilePolling();
+    }
+
+    async componentDidLoad() {
+        await this.maybeAutostartMobilePolling();
+    }
+
+    disconnectedCallback() {
+        this.clearPollingTimer();
+        this.pollingActive = false;
+        if (this.result === RESULT_STATUS.ONGOING || this.result === RESULT_STATUS.READ) {
+            this.result = RESULT_STATUS.NOT_STARTED;
+        }
+        this.clean();
+    }
+
+    @Watch('autostart')
+    @Watch('createSession')
+    @Watch('checkStatus')
+    async onMobilePollingDepsChange() {
+        if (this.autostart) {
+            await this.maybeAutostartMobilePolling();
+        } else if (this.pollingActive) {
+            await this.stop();
+        }
+    }
+
     /**
      * Force manually the start polling
      */
     @Method()
     async startMobilePolling(): Promise<void> {
-        await this.getSessionId();
+        if (this.pollingActive) {
+            return;
+        }
+        if (typeof this.createSession !== 'function' || typeof this.checkStatus !== 'function') {
+            return;
+        }
+        this.pollingActive = true;
+        try {
+            await this.getSessionId();
+        } catch (err) {
+            this.pollingActive = false;
+            throw err;
+        }
         this.result = RESULT_STATUS.ONGOING;
         this.poll()
             .then((data: any) => {
+                this.pollingActive = false;
+                this.clearPollingTimer();
                 this.result = RESULT_STATUS.SUCCESS;
                 this.sessionData = data;
                 this.gatacaLoginCompleted.emit(data);
                 this.successCallback(data);
             })
             .catch((err: RESULT_STATUS) => {
+                this.pollingActive = false;
+                this.clearPollingTimer();
                 this.clean();
                 let expired = err === RESULT_STATUS.EXPIRED;
                 if (expired && this.autorefresh) {
@@ -413,8 +489,10 @@ export class GatacaSSIButton {
      */
     @Method()
     async stop(): Promise<void> {
+        this.clearPollingTimer();
+        this.pollingActive = false;
         this.clean();
-        if (this.result === RESULT_STATUS.ONGOING || RESULT_STATUS.READ) {
+        if (this.result === RESULT_STATUS.ONGOING || this.result === RESULT_STATUS.READ) {
             this.result = RESULT_STATUS.NOT_STARTED;
         }
     }
@@ -447,10 +525,15 @@ export class GatacaSSIButton {
                     resolve(data);
                     break;
                 case RESULT_STATUS.READ:
-                    component.result = RESULT_STATUS.READ;
+                    if (component.result !== RESULT_STATUS.READ) {
+                        component.result = RESULT_STATUS.READ;
+                    }
+                // fall through — keep polling until success, failure, or timeout
                 case RESULT_STATUS.ONGOING:
-                    if (component.sessionTimeout > 0 && new Date().getTime() < endTime) {
-                        setTimeout(checkCondition, interval, resolve, reject);
+                    if (!component.pollingActive || component.result === RESULT_STATUS.NOT_STARTED) {
+                        reject(RESULT_STATUS.NOT_STARTED);
+                    } else if ((component.sessionTimeout || DEFAULT_SESSION_TIMEOUT) > 0 && new Date().getTime() < endTime) {
+                        component.pollingTimer = setTimeout(checkCondition, interval, resolve, reject);
                     } else {
                         reject(RESULT_STATUS.EXPIRED);
                     }
@@ -538,10 +621,6 @@ export class GatacaSSIButton {
     }
 
     renderMobileButton(isAndroid: boolean, isIos: boolean) {
-        if (this.autostart && !this.supportsDCAPI()) {
-            this.startMobilePolling();
-        }
-
         let loading = false;
 
         const handleLoading = (isLoading: boolean) => {
