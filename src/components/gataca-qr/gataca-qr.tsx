@@ -379,7 +379,7 @@ export class GatacaQR {
     @Method()
     async stop(): Promise<void> {
         this.clean();
-        if (this.result === RESULT_STATUS.ONGOING || RESULT_STATUS.READ) {
+        if (this.result === RESULT_STATUS.ONGOING || this.result === RESULT_STATUS.READ) {
             this.result = RESULT_STATUS.NOT_STARTED;
         }
     }
