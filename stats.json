@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-04-01T11:03:24",
+  "timestamp": "2026-12-18T11:12:07",
   "compiler": {
     "name": "node",
     "version": "18.20.5"
@@ -9,11 +9,11 @@
     "fsNamespace": "gatacaqr",
     "components": 6,
     "entries": 6,
-    "bundles": 83,
+    "bundles": 88,
     "outputs": [
       {
         "name": "dist-collection",
-        "files": 20,
+        "files": 21,
         "generatedFiles": [
           "./dist/collection/components/gataca-autoqr/gataca-autoqr.js",
           "./dist/collection/components/gataca-qr/components/qr/QR.js",
@@ -33,6 +33,7 @@
           "./dist/collection/components/gataca-ssibuttonws/gataca-ssibuttonws.js",
           "./dist/collection/components/icons/RefreshIcon.js",
           "./dist/collection/index.js",
+          "./dist/collection/utils/dcApiOpenId4Vp.js",
           "./dist/collection/utils/index.js",
           "./dist/collection/utils/utils.js"
         ]
@@ -65,8 +66,9 @@
       },
       {
         "name": "dist-lazy",
-        "files": 40,
+        "files": 44,
         "generatedFiles": [
+          "./dist/cjs/dcApiOpenId4Vp-703341f0.js",
           "./dist/cjs/gat-icon-check-6b6780eb.js",
           "./dist/cjs/gataca-autoqr.cjs.entry.js",
           "./dist/cjs/gataca-qr_3.cjs.entry.js",
@@ -76,7 +78,8 @@
           "./dist/cjs/index-d8d3dfde.js",
           "./dist/cjs/index.cjs.js",
           "./dist/cjs/loader.cjs.js",
-          "./dist/cjs/utils-c091d0ac.js",
+          "./dist/cjs/utils-04522aa4.js",
+          "./dist/esm/dcApiOpenId4Vp-06c905ac.js",
           "./dist/esm/gat-icon-check-7320c81b.js",
           "./dist/esm/gataca-autoqr.entry.js",
           "./dist/esm/gataca-qr_3.entry.js",
@@ -86,27 +89,29 @@
           "./dist/esm/index-dca2ab22.js",
           "./dist/esm/index.js",
           "./dist/esm/loader.js",
-          "./dist/esm/utils-453319db.js",
+          "./dist/esm/utils-cf9db2bd.js",
           "./dist/gatacaqr/gatacaqr.esm.js",
           "./dist/gatacaqr/index.esm.js",
           "./dist/gatacaqr/p-29119208.js",
           "./dist/gatacaqr/p-2e8accf9.entry.js",
-          "./dist/gatacaqr/p-496cbee7.entry.js",
-          "./dist/gatacaqr/p-5da4c4c5.js",
+          "./dist/gatacaqr/p-76d1c8d3.js",
+          "./dist/gatacaqr/p-775c90cf.entry.js",
+          "./dist/gatacaqr/p-7b6fa63b.js",
           "./dist/gatacaqr/p-85af64b1.js",
-          "./dist/gatacaqr/p-ba8c0731.entry.js",
           "./dist/gatacaqr/p-d27dabe4.entry.js",
+          "./dist/gatacaqr/p-e8fd6559.entry.js",
           "./dist/index.cjs.js",
           "./dist/index.js",
           "./www/build/gatacaqr.esm.js",
           "./www/build/index.esm.js",
           "./www/build/p-29119208.js",
           "./www/build/p-2e8accf9.entry.js",
-          "./www/build/p-496cbee7.entry.js",
-          "./www/build/p-5da4c4c5.js",
+          "./www/build/p-76d1c8d3.js",
+          "./www/build/p-775c90cf.entry.js",
+          "./www/build/p-7b6fa63b.js",
           "./www/build/p-85af64b1.js",
-          "./www/build/p-ba8c0731.entry.js",
-          "./www/build/p-d27dabe4.entry.js"
+          "./www/build/p-d27dabe4.entry.js",
+          "./www/build/p-e8fd6559.entry.js"
         ]
       },
       {
@@ -142,14 +147,15 @@
           "gataca-qrdisplay",
           "gataca-ssibutton"
         ],
-        "bundleId": "p-ba8c0731",
-        "fileName": "p-ba8c0731.entry.js",
+        "bundleId": "p-e8fd6559",
+        "fileName": "p-e8fd6559.entry.js",
         "imports": [
           "p-85af64b1.js",
           "p-29119208.js",
-          "p-5da4c4c5.js"
+          "p-7b6fa63b.js",
+          "p-76d1c8d3.js"
         ],
-        "originalByteSize": 45177
+        "originalByteSize": 48334
       },
       {
         "key": "gataca-autoqr.entry",
@@ -180,14 +186,14 @@
         "components": [
           "gataca-qrws"
         ],
-        "bundleId": "p-496cbee7",
-        "fileName": "p-496cbee7.entry.js",
+        "bundleId": "p-775c90cf",
+        "fileName": "p-775c90cf.entry.js",
         "imports": [
           "p-85af64b1.js",
           "p-29119208.js",
-          "p-5da4c4c5.js"
+          "p-7b6fa63b.js"
         ],
-        "originalByteSize": 25727
+        "originalByteSize": 25777
       }
     ],
     "esm": [
@@ -203,9 +209,10 @@
         "imports": [
           "index-dca2ab22.js",
           "gat-icon-check-7320c81b.js",
-          "utils-453319db.js"
+          "utils-cf9db2bd.js",
+          "dcApiOpenId4Vp-06c905ac.js"
         ],
-        "originalByteSize": 45198
+        "originalByteSize": 48368
       },
       {
         "key": "gataca-autoqr.entry",
@@ -241,9 +248,9 @@
         "imports": [
           "index-dca2ab22.js",
           "gat-icon-check-7320c81b.js",
-          "utils-453319db.js"
+          "utils-cf9db2bd.js"
         ],
-        "originalByteSize": 25748
+        "originalByteSize": 25798
       }
     ],
     "es5": [],
@@ -261,9 +268,10 @@
         "imports": [
           "index-d8d3dfde.js",
           "gat-icon-check-6b6780eb.js",
-          "utils-c091d0ac.js"
+          "utils-04522aa4.js",
+          "dcApiOpenId4Vp-703341f0.js"
         ],
-        "originalByteSize": 45859
+        "originalByteSize": 48988
       },
       {
         "key": "gataca-autoqr.entry",
@@ -299,9 +307,9 @@
         "imports": [
           "index-d8d3dfde.js",
           "gat-icon-check-6b6780eb.js",
-          "utils-c091d0ac.js"
+          "utils-04522aa4.js"
         ],
-        "originalByteSize": 26131
+        "originalByteSize": 26151
       }
     ]
   },
@@ -553,7 +561,7 @@
           },
           "docs": {
             "tags": [],
-            "text": "***Mandatory***\nCreate session function to generate a new Session\nUsing v=\"3\", it can provide just a session Id\nUsing another version, it must provide also the authentication request. The session Id is the id of the presentation definition"
+            "text": "***Mandatory***\nCreate session function to generate a new Session.\nMust return sessionId and authenticationRequest (the Connect authorization request URL).\nThe wallet deeplink reads authenticationRequest. v=\"2\" uses that URL as the raw link."
           },
           "internal": false
         },
@@ -792,7 +800,7 @@
           },
           "docs": {
             "tags": [],
-            "text": "***Mandatory***\nCreate session function to generate a new Session\nUsing v=\"3\", it can provide just a session Id\nUsing another version, it must provide also the authentication request. The session Id is the id of the presentation definition"
+            "text": "***Mandatory***\nCreate session function to generate a new Session.\nMust return sessionId and authenticationRequest (the Connect authorization request URL).\nThe wallet deeplink reads authenticationRequest. v=\"2\" uses that URL as the raw link."
           },
           "internal": false
         },
@@ -2975,7 +2983,7 @@
           },
           "docs": {
             "tags": [],
-            "text": "***Mandatory***\nCreate session function to generate a new Session\nUsing v=\"3\", it can provide just a session Id\nUsing another version, it must provide also the authentication request. The session Id is the id of the presentation definition"
+            "text": "***Mandatory***\nCreate session function to generate a new Session.\nMust return sessionId and authenticationRequest (the Connect authorization request URL).\nThe wallet deeplink and the Digital Credentials API both read authenticationRequest."
           },
           "internal": false
         },
@@ -3002,7 +3010,7 @@
           },
           "docs": {
             "tags": [],
-            "text": "***Mandatory if DC API***\nSends the API response"
+            "text": "***Mandatory if DC API***\nPosts the wallet presentation to the relying party backend.\nArguments are the authentication request URL and the credential payload.\nReturn result SUCCESS (1) when Connect accepts it. This path does not call successCallback."
           },
           "internal": false
         },
@@ -3578,7 +3586,7 @@
           },
           "docs": {
             "tags": [],
-            "text": "_[Optional]_\nString to show \"waiting start session\" label"
+            "text": "_[Optional]_\nUse the W3C Digital Credentials API when the browser allows a supported protocol\n(org-iso-mdoc, openid4vp-v1-signed, openid4vp-v1-unsigned, openid4vp-v1, openid4vp).\nThe protocol is chosen from the Connect request_uri body. See the package README.\nRequires fillSession. Default false."
           },
           "internal": false
         },
@@ -4152,7 +4160,7 @@
               },
               "docs": {
                 "tags": [],
-                "text": "***Mandatory***\nCreate session function to generate a new Session\nUsing v=\"3\", it can provide just a session Id\nUsing another version, it must provide also the authentication request. The session Id is the id of the presentation definition"
+                "text": "***Mandatory***\nCreate session function to generate a new Session.\nMust return sessionId and authenticationRequest (the Connect authorization request URL).\nThe wallet deeplink reads authenticationRequest. v=\"2\" uses that URL as the raw link."
               },
               "internal": false
             },
@@ -5027,7 +5035,7 @@
               "styleIdentifier": "gatacaQrStyle",
               "externalStyles": [
                 {
-                  "absolutePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-qr/gataca-qr.scss",
+                  "absolutePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-qr/gataca-qr.scss",
                   "relativePath": "gataca-qr.scss",
                   "originalComponentPath": "gataca-qr.scss"
                 }
@@ -5043,8 +5051,8 @@
             "tags": [],
             "text": ""
           },
-          "jsFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-qr/gataca-qr.js",
-          "sourceFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-qr/gataca-qr.tsx",
+          "jsFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-qr/gataca-qr.js",
+          "sourceFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-qr/gataca-qr.tsx",
           "sourceMapPath": null,
           "hasAttributeChangedCallbackFn": false,
           "hasComponentWillLoadFn": false,
@@ -5357,8 +5365,8 @@
             "tags": [],
             "text": ""
           },
-          "jsFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-qrdisplay/gataca-qrdisplay.js",
-          "sourceFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-qrdisplay/gataca-qrdisplay.tsx",
+          "jsFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-qrdisplay/gataca-qrdisplay.js",
+          "sourceFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-qrdisplay/gataca-qrdisplay.tsx",
           "sourceMapPath": null,
           "hasAttributeChangedCallbackFn": false,
           "hasComponentWillLoadFn": false,
@@ -5569,7 +5577,7 @@
               },
               "docs": {
                 "tags": [],
-                "text": "***Mandatory***\nCreate session function to generate a new Session\nUsing v=\"3\", it can provide just a session Id\nUsing another version, it must provide also the authentication request. The session Id is the id of the presentation definition"
+                "text": "***Mandatory***\nCreate session function to generate a new Session.\nMust return sessionId and authenticationRequest (the Connect authorization request URL).\nThe wallet deeplink and the Digital Credentials API both read authenticationRequest."
               },
               "internal": false
             },
@@ -5596,7 +5604,7 @@
               },
               "docs": {
                 "tags": [],
-                "text": "***Mandatory if DC API***\nSends the API response"
+                "text": "***Mandatory if DC API***\nPosts the wallet presentation to the relying party backend.\nArguments are the authentication request URL and the credential payload.\nReturn result SUCCESS (1) when Connect accepts it. This path does not call successCallback."
               },
               "internal": false
             },
@@ -6172,7 +6180,7 @@
               },
               "docs": {
                 "tags": [],
-                "text": "_[Optional]_\nString to show \"waiting start session\" label"
+                "text": "_[Optional]_\nUse the W3C Digital Credentials API when the browser allows a supported protocol\n(org-iso-mdoc, openid4vp-v1-signed, openid4vp-v1-unsigned, openid4vp-v1, openid4vp).\nThe protocol is chosen from the Connect request_uri body. See the package README.\nRequires fillSession. Default false."
               },
               "internal": false
             },
@@ -6352,7 +6360,20 @@
               "internal": false
             }
           ],
-          "watchers": [],
+          "watchers": [
+            {
+              "propName": "autostart",
+              "methodName": "onMobilePollingDepsChange"
+            },
+            {
+              "propName": "createSession",
+              "methodName": "onMobilePollingDepsChange"
+            },
+            {
+              "propName": "checkStatus",
+              "methodName": "onMobilePollingDepsChange"
+            }
+          ],
           "styles": [
             {
               "modeName": "$",
@@ -6361,7 +6382,7 @@
               "styleIdentifier": "gatacaSsibuttonStyle",
               "externalStyles": [
                 {
-                  "absolutePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-ssibutton/gataca-ssibutton.scss",
+                  "absolutePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-ssibutton/gataca-ssibutton.scss",
                   "relativePath": "gataca-ssibutton.scss",
                   "originalComponentPath": "gataca-ssibutton.scss"
                 }
@@ -6377,12 +6398,12 @@
             "tags": [],
             "text": ""
           },
-          "jsFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-ssibutton/gataca-ssibutton.js",
-          "sourceFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-ssibutton/gataca-ssibutton.tsx",
+          "jsFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-ssibutton/gataca-ssibutton.js",
+          "sourceFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-ssibutton/gataca-ssibutton.tsx",
           "sourceMapPath": null,
           "hasAttributeChangedCallbackFn": false,
           "hasComponentWillLoadFn": false,
-          "hasComponentDidLoadFn": false,
+          "hasComponentDidLoadFn": true,
           "hasComponentShouldUpdateFn": false,
           "hasComponentWillUpdateFn": false,
           "hasComponentDidUpdateFn": false,
@@ -6390,10 +6411,10 @@
           "hasComponentDidRenderFn": false,
           "hasComponentDidUnloadFn": false,
           "hasConnectedCallbackFn": false,
-          "hasDisconnectedCallbackFn": false,
+          "hasDisconnectedCallbackFn": true,
           "hasElement": false,
           "hasEvent": true,
-          "hasLifecycle": false,
+          "hasLifecycle": true,
           "hasListener": false,
           "hasListenerTarget": false,
           "hasListenerTargetWindow": false,
@@ -6424,7 +6445,7 @@
           "hasVdomRender": true,
           "hasVdomStyle": false,
           "hasVdomText": true,
-          "hasWatchCallback": false,
+          "hasWatchCallback": true,
           "isPlain": false,
           "htmlAttrNames": [
             "ref",
@@ -6658,7 +6679,7 @@
               },
               "docs": {
                 "tags": [],
-                "text": "***Mandatory***\nCreate session function to generate a new Session\nUsing v=\"3\", it can provide just a session Id\nUsing another version, it must provide also the authentication request. The session Id is the id of the presentation definition"
+                "text": "***Mandatory***\nCreate session function to generate a new Session.\nMust return sessionId and authenticationRequest (the Connect authorization request URL).\nThe wallet deeplink reads authenticationRequest. v=\"2\" uses that URL as the raw link."
               },
               "internal": false
             },
@@ -6785,7 +6806,7 @@
               "styleIdentifier": "gatacaAutoqrStyle",
               "externalStyles": [
                 {
-                  "absolutePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-autoqr/gataca-autoqr.scss",
+                  "absolutePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-autoqr/gataca-autoqr.scss",
                   "relativePath": "gataca-autoqr.scss",
                   "originalComponentPath": "gataca-autoqr.scss"
                 }
@@ -6801,8 +6822,8 @@
             "tags": [],
             "text": ""
           },
-          "jsFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-autoqr/gataca-autoqr.js",
-          "sourceFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-autoqr/gataca-autoqr.tsx",
+          "jsFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-autoqr/gataca-autoqr.js",
+          "sourceFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-autoqr/gataca-autoqr.tsx",
           "sourceMapPath": null,
           "hasAttributeChangedCallbackFn": false,
           "hasComponentWillLoadFn": false,
@@ -7340,7 +7361,7 @@
               "styleIdentifier": "gatacaSsibuttonwsStyle",
               "externalStyles": [
                 {
-                  "absolutePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-ssibuttonws/gataca-ssibuttonws.scss",
+                  "absolutePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-ssibuttonws/gataca-ssibuttonws.scss",
                   "relativePath": "gataca-ssibuttonws.scss",
                   "originalComponentPath": "gataca-ssibuttonws.scss"
                 }
@@ -7356,8 +7377,8 @@
             "tags": [],
             "text": ""
           },
-          "jsFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-ssibuttonws/gataca-ssibuttonws.js",
-          "sourceFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-ssibuttonws/gataca-ssibuttonws.tsx",
+          "jsFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-ssibuttonws/gataca-ssibuttonws.js",
+          "sourceFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-ssibuttonws/gataca-ssibuttonws.tsx",
           "sourceMapPath": null,
           "hasAttributeChangedCallbackFn": false,
           "hasComponentWillLoadFn": false,
@@ -8375,7 +8396,7 @@
               "styleIdentifier": "gatacaQrwsStyle",
               "externalStyles": [
                 {
-                  "absolutePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-qrws/gataca-qrws.scss",
+                  "absolutePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-qrws/gataca-qrws.scss",
                   "relativePath": "gataca-qrws.scss",
                   "originalComponentPath": "gataca-qrws.scss"
                 }
@@ -8391,8 +8412,8 @@
             "tags": [],
             "text": ""
           },
-          "jsFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-qrws/gataca-qrws.js",
-          "sourceFilePath": "/Users/angie/Desktop/projects/gataca-QR/src/components/gataca-qrws/gataca-qrws.tsx",
+          "jsFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-qrws/gataca-qrws.js",
+          "sourceFilePath": "/Users/angie/Desktop/projects/Frontend/gataca-QR/src/components/gataca-qrws/gataca-qrws.tsx",
           "sourceMapPath": null,
           "hasAttributeChangedCallbackFn": false,
           "hasComponentWillLoadFn": false,
@@ -8509,22 +8530,25 @@
     "sc-gataca-qr": [
       "p-85af64b1.js",
       "p-29119208.js",
-      "p-5da4c4c5.js"
+      "p-7b6fa63b.js",
+      "p-76d1c8d3.js"
     ],
     "sc-gataca-qrdisplay": [
       "p-85af64b1.js",
       "p-29119208.js",
-      "p-5da4c4c5.js"
+      "p-7b6fa63b.js",
+      "p-76d1c8d3.js"
     ],
     "sc-gataca-qrws": [
       "p-85af64b1.js",
       "p-29119208.js",
-      "p-5da4c4c5.js"
+      "p-7b6fa63b.js"
     ],
     "sc-gataca-ssibutton": [
       "p-85af64b1.js",
       "p-29119208.js",
-      "p-5da4c4c5.js"
+      "p-7b6fa63b.js",
+      "p-76d1c8d3.js"
     ],
     "sc-gataca-ssibuttonws": [
       "p-85af64b1.js"
@@ -8584,6 +8608,7 @@
     "./src/components/gataca-ssibuttonws/gataca-ssibuttonws.tsx": [],
     "./src/components/icons/RefreshIcon.tsx": [],
     "./src/index.ts": [],
+    "./src/utils/dcApiOpenId4Vp.ts": [],
     "./src/utils/index.ts": [],
     "./src/utils/utils.tsx": []
   },
